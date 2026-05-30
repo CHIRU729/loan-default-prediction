@@ -1,0 +1,18 @@
+# Use the official lightweight Python image
+FROM python:3.10-slim
+
+# Set the working directory inside the cloud container
+WORKDIR /app
+
+# Copy the requirements file and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy all your project files (app.py, model.pkl, etc.) into the container
+COPY . .
+
+# Expose the default port that Streamlit uses
+EXPOSE 8080
+
+# Configure Streamlit to run cleanly inside Google Cloud Run
+CMD ["streamlit", "run", "app.py", "--server.port=8080", "--server.address=0.0.0.0"]
